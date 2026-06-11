@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cia | Product Manager & UX Researcher</title>
+    <meta name="description" content="Aisyah Berlianti (Cia) — IT Student at Universitas Brawijaya, Product Manager & UX Researcher who transforms human stories into digital magic.">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                light:   '#FFF5F6',
+                peach:   '#FFD1D9',
+                primary: '#E05777',
+                dark:    '#4A0E27',
+              }
+            },
+            fontFamily: {
+              poppins:  ['Poppins', 'sans-serif'],
+              inter:    ['Inter', 'sans-serif'],
+              playfair: ['Playfair Display', 'serif'],
+            }
+          }
+        }
+      }
+    </script>
+
+    <style>
+      /* ─────────────────────────────────────────
+         1. BASE
+      ───────────────────────────────────────── */
+      *, *::before, *::after { box-sizing: border-box; }
+
+      html {
+        scroll-behavior: smooth;
+        /* nicer font rendering */
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #FFF5F6;
+        color: #4A0E27;
+        overflow-x: hidden;
+        margin: 0; padding: 0;
+        /* subtle large‑scale grain texture */
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      }
+
+      h1, h2, h3, h4, h5, h6, .font-poppins { font-family: 'Poppins', sans-serif; }
+
+      /* ─────────────────────────────────────────
+         2. REDUCED‑MOTION RESPECT
+      ───────────────────────────────────────── */
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      /* ─────────────────────────────────────────
+         3. GLOBAL SPARKLE CURSOR
+      ───────────────────────────────────────── */
+      .sparkle-anim {
+        animation: fallAndFade 1.2s ease-out forwards;
+        pointer-events: none;
+        position: fixed;
+        z-index: 9999;
+        /* offset so sparkle centres on cursor */
+        transform-origin: center center;
+      }
+
+      @keyframes fallAndFade {
+        0%   { transform: translate(-50%, -50%) scale(0.5) rotate(0deg);    opacity: 1; }
+        100% { transform: translate(-50%, -50%) scale(1.2) rotate(180deg); opacity: 0; }
+      }
+
+      /* ─────────────────────────────────────────
+         4. FLOATING WIDGETS
+      ───────────────────────────────────────── */
+      .float-slow   { animation: floatAnim 4s ease-in-out infinite; }
+      .float-slower { animation: floatAnim 6s ease-in-out infinite reverse; }
+      .float-fast   { animation: floatAnim 3s ease-in-out infinite; }
+
+      @keyframes floatAnim {
+        0%, 100% { transform: translateY(0); }
+        50%      { transform: translateY(-14px); }
+      }
+
+      /* ─────────────────────────────────────────
+         5. CLOUD PAN
+      ───────────────────────────────────────── */
+      .pan-cloud { animation: panRight 40s linear infinite; }
+      @keyframes panRight {
+        0%   { transform: translateX(-120px); opacity: 0; }
+        8%   { opacity: 0.35; }
+        92%  { opacity: 0.35; }
+        100% { transform: translateX(100vw);  opacity: 0; }
+      }
+
+      /* ─────────────────────────────────────────
+         6. BLOB / RADIAL BG
+      ───────────────────────────────────────── */
+      .bg-blob {
+        background-image: radial-gradient(
+          ellipse 80% 60% at 55% 40%,
+          rgba(255,209,217,0.55) 0%,
+          transparent 70%
+        );
+      }
+
+      /* ─────────────────────────────────────────
+         7. NAVBAR (bottom pill)
+      ───────────────────────────────────────── */
+      .nav-pill {
+        background: rgba(255,255,255,0.72);
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        border: 1.5px solid rgba(255,209,217,0.55);
+        box-shadow: 0 12px 48px rgba(224,87,119,0.18), 0 2px 8px rgba(224,87,119,0.08);
+        transition: transform 0.4s cubic-bezier(.34,1.56,.64,1), box-shadow 0.4s ease;
+      }
+      .nav-pill:hover {
+        transform: translateX(-50%) translateY(-3px) scale(1.03);
+        box-shadow: 0 20px 60px rgba(224,87,119,0.22), 0 4px 12px rgba(224,87,119,0.1);
+      }
+
+      .nav-link {
+        color: rgba(74,14,39,0.45);
+        transition: color 0.25s ease;
+        text-decoration: none;
+      }
+      .nav-link:hover { color: #E05777; }
+      .nav-link:focus-visible {
+        outline: 2px solid #E05777;
+        outline-offset: 4px;
+        border-radius: 8px;
+      }
+      .nav-link i { transition: transform 0.25s cubic-bezier(.34,1.56,.64,1); }
+      .nav-link:hover i { transform: translateY(-4px); }
+
+      /* ─────────────────────────────────────────
+         8. BUTTONS
+      ───────────────────────────────────────── */
+      .btn-primary {
+        transition: transform 0.3s cubic-bezier(.34,1.56,.64,1), box-shadow 0.3s ease;
+        will-change: transform;
+      }
+      .btn-primary:hover {
+        transform: translateY(-4px) scale(1.04);
+        box-shadow: 0 18px 32px rgba(224,87,119,0.32);
+      }
+      .btn-primary:focus-visible {
+        outline: 2px solid #E05777;
+        outline-offset: 3px;
+      }
+
+      /* ─────────────────────────────────────────
+         9. PROJECT CARDS (carousel)
+      ───────────────────────────────────────── */
+      .project-card {
+        background: #fff;
+        transition: transform 0.4s cubic-bezier(.175,.885,.32,1.275),
+                    box-shadow 0.4s ease;
+        cursor: pointer;
+        will-change: transform;
+      }
+      .project-card:hover {
+        transform: translateY(-14px) rotate(0.8deg);
+        box-shadow: 0 28px 48px rgba(224,87,119,0.16);
+      }
+      .project-card:focus-visible {
+        outline: 2px solid #E05777;
+        outline-offset: 4px;
+        border-radius: 3rem;
+      }
+
+      /* Hide scrollbar but keep scrollable */
+      .hide-scroll::-webkit-scrollbar { display: none; }
+      .hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+      /* ─────────────────────────────────────────
+         10. EXPERIENCE CARDS
+      ───────────────────────────────────────── */
+      .exp-card {
+        background: rgba(255,255,255,0.62);
+        backdrop-filter: blur(18px) saturate(160%);
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+        border: 1.5px solid rgba(255,209,217,0.6);
+        transition: box-shadow 0.4s ease, transform 0.4s ease;
+        will-change: transform;
+      }
+      .exp-card:hover {
+        box-shadow: 0 20px 44px rgba(224,87,119,0.12);
+        transform: translateY(-4px);
+      }
+
+      /* BPS teal variant */
+      .exp-card-teal {
+        background: linear-gradient(135deg, rgba(255,255,255,0.82) 0%, rgba(211,241,246,0.55) 100%);
+        backdrop-filter: blur(18px) saturate(160%);
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+        border: 1.5px solid rgba(0,147,168,0.28);
+        transition: box-shadow 0.4s ease, transform 0.4s ease;
+        cursor: pointer;
+        will-change: transform;
+      }
+      .exp-card-teal:hover {
+        box-shadow: 0 20px 50px rgba(0,147,168,0.18);
+        transform: translateY(-4px);
+      }
+      .exp-card-teal:focus-visible {
+        outline: 2px solid #0093A8;
+        outline-offset: 4px;
+        border-radius: 3rem;
+      }
+
+      /* ─────────────────────────────────────────
+         11. GALLERY
+      ───────────────────────────────────────── */
+      .gallery-item {
+        overflow: hidden;
+        position: relative;
+        transition: transform 0.45s cubic-bezier(.175,.885,.32,1.275),
+                    box-shadow 0.45s ease;
+        border: 4px solid #fff;
+        will-change: transform;
+      }
+      .gallery-overlay {
+        background: linear-gradient(to top, rgba(74,14,39,0.88) 0%, transparent 60%);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        position: absolute;
+        inset: 0;
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+      .gallery-item:hover {
+        transform: scale(1.03) translateY(-4px);
+        box-shadow: 0 24px 48px rgba(224,87,119,0.28);
+        border-color: #FFD1D9;
+      }
+      .gallery-item:hover .gallery-overlay { opacity: 1; }
+      .gallery-item:focus-within .gallery-overlay { opacity: 1; }
+
+      /* ─────────────────────────────────────────
+         12. RESUME "ROYAL CARD"
+      ───────────────────────────────────────── */
+      .it-girl-card {
+        background: rgba(255,255,255,0.72);
+        backdrop-filter: blur(24px) saturate(170%);
+        -webkit-backdrop-filter: blur(24px) saturate(170%);
+        border: 2.5px solid rgba(255,209,217,0.55);
+        box-shadow: 0 40px 80px rgba(224,87,119,0.1),
+                    0 2px 8px rgba(224,87,119,0.06);
+        position: relative;
+      }
+
+      .castle-corner {
+        position: absolute;
+        width: 38px; height: 38px;
+        border: 3.5px solid #FFD1D9;
+        z-index: 5;
+        pointer-events: none;
+      }
+      .corner-tl { top: 20px; left: 20px; border-right: 0; border-bottom: 0; border-top-left-radius: 18px; }
+      .corner-br { bottom: 20px; right: 20px; border-left: 0; border-top: 0; border-bottom-right-radius: 18px; }
+
+      /* Princess skill badges */
+      .princess-badge {
+        background: #fff;
+        border: 1.5px solid #FFD1D9;
+        box-shadow: 0 3px 10px rgba(224,87,119,0.06);
+        transition: transform 0.3s cubic-bezier(.34,1.56,.64,1),
+                    background 0.25s ease,
+                    color 0.25s ease,
+                    border-color 0.25s ease;
+        cursor: default;
+        display: inline-block;
+      }
+      .princess-badge:hover {
+        transform: scale(1.12) rotate(-2deg);
+        background: #E05777;
+        color: #fff !important;
+        border-color: #E05777;
+      }
+
+      /* ─────────────────────────────────────────
+         13. MODALS
+      ───────────────────────────────────────── */
+      .modal {
+        opacity: 1;
+        transition: opacity 0.3s ease;
+      }
+      .modal.hidden { display: none; }
+
+      .modal-content {
+        transition: transform 0.35s cubic-bezier(.34,1.56,.64,1);
+      }
+      .modal-entering .modal-content { transform: scale(0.94); }
+      .modal-open     .modal-content { transform: scale(1); }
+
+      /* ─────────────────────────────────────────
+         14. SPARKLE PULSE ON HERO PHOTO
+      ───────────────────────────────────────── */
+      .hero-photo-wrap::before {
+        content: '';
+        position: absolute;
+        inset: -6px;
+        border-radius: calc(3rem + 6px);
+        background: conic-gradient(
+          from 0deg,
+          #FFD1D9, #E05777, #FFD1D9, #fff, #E05777, #FFD1D9
+        );
+        opacity: 0;
+        z-index: 0;
+        transition: opacity 0.6s ease;
+        animation: rotateConic 6s linear infinite;
+      }
+      .hero-photo-wrap:hover::before { opacity: 0.35; }
+      @keyframes rotateConic {
+        from { transform: rotate(0deg); }
+        to   { transform: rotate(360deg); }
+      }
+
+      /* ─────────────────────────────────────────
+         15. STAT COUNTERS — subtle shimmer
+      ───────────────────────────────────────── */
+      .stat-shimmer {
+        position: relative;
+        overflow: hidden;
+      }
+      .stat-shimmer::after {
+        content: '';
+        position: absolute;
+        top: 0; left: -100%;
+        width: 60%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+        animation: shimmer 3s infinite;
+      }
+      @keyframes shimmer {
+        0%   { left: -100%; }
+        60%  { left: 130%; }
+        100% { left: 130%; }
+      }
+
+      /* ─────────────────────────────────────────
+         16. FOOTER
+      ───────────────────────────────────────── */
+      .social-btn {
+        width: 3.25rem; height: 3.25rem;
+        border-radius: 9999px;
+        background: rgba(255,255,255,0.06);
+        border: 1.5px solid rgba(255,255,255,0.12);
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.1rem; color: #FFF5F6;
+        transition: background 0.3s ease, transform 0.3s cubic-bezier(.34,1.56,.64,1);
+      }
+      .social-btn:hover {
+        background: #E05777;
+        transform: translateY(-4px) scale(1.1);
+      }
+      .social-btn:focus-visible {
+        outline: 2px solid #E05777;
+        outline-offset: 4px;
+      }
+
+      /* ─────────────────────────────────────────
+         17. FOCUS SKIP LINK
+      ───────────────────────────────────────── */
+      .skip-link {
+        position: absolute;
+        top: -9999px; left: 0;
+        background: #E05777;
+        color: #fff;
+        padding: 0.5rem 1rem;
+        border-radius: 0 0 0.5rem 0;
+        font-weight: 700;
+        z-index: 9000;
+        transition: top 0.2s;
+      }
+      .skip-link:focus { top: 0; }
+
+      /* ─────────────────────────────────────────
+         18. SECTION "about" glassmorphism
+      ───────────────────────────────────────── */
+      .section-glass {
+        background: rgba(255,255,255,0.68);
+        backdrop-filter: blur(22px) saturate(160%);
+        -webkit-backdrop-filter: blur(22px) saturate(160%);
+        border-top:    1.5px solid rgba(255,209,217,0.35);
+        border-bottom: 1.5px solid rgba(255,209,217,0.35);
+      }
+    </style>
+</head>
+
+<body class="antialiased relative">
+
+  <a href="#hero" class="skip-link">Skip to main content</a>
+
+  <div id="global-sparkle-container" aria-hidden="true" class="fixed inset-0 pointer-events-none z-[9998]"></div>
+
+  <nav
+    aria-label="Main navigation"
+    class="nav-pill fixed bottom-6 left-1/2 -translate-x-1/2 z-[90] rounded-full px-6 py-3.5 flex items-center gap-4 sm:gap-6"
+  >
+    <a href="#hero"       aria-label="Home"    class="nav-link group flex flex-col items-center gap-0.5">
+      <i class="fas fa-home text-lg sm:text-xl" aria-hidden="true"></i>
+      <span class="text-[8px] sm:text-[9px] font-bold uppercase tracking-widest leading-none">Home</span>
+    </a>
+    <a href="#about"      aria-label="About"   class="nav-link group flex flex-col items-center gap-0.5">
+      <i class="fas fa-heart text-lg sm:text-xl" aria-hidden="true"></i>
+      <span class="text-[8px] sm:text-[9px] font-bold uppercase tracking-widest leading-none">About</span>
+    </a>
+    <a href="#experience" aria-label="Experience" class="nav-link group flex flex-col items-center gap-0.5">
+      <i class="fas fa-briefcase text-lg sm:text-xl" aria-hidden="true"></i>
+      <span class="text-[8px] sm:text-[9px] font-bold uppercase tracking-widest leading-none">Exp</span>
+    </a>
+    <a href="#projects"   aria-label="Projects" class="nav-link group flex flex-col items-center gap-0.5">
+      <i class="fas fa-wand-magic-sparkles text-lg sm:text-xl" aria-hidden="true"></i>
+      <span class="text-[8px] sm:text-[9px] font-bold uppercase tracking-widest leading-none">Work</span>
+    </a>
+    <a href="#awards"   aria-label="Awards" class="nav-link group flex flex-col items-center gap-0.5">
+      <i class="fas fa-medal text-lg sm:text-xl" aria-hidden="true"></i>
+      <span class="text-[8px] sm:text-[9px] font-bold uppercase tracking-widest leading-none">Awards</span>
+    </a>
+    <a href="#gallery"    aria-label="Gallery" class="nav-link group flex flex-col items-center gap-0.5">
+      <i class="fas fa-camera-retro text-lg sm:text-xl" aria-hidden="true"></i>
+      <span class="text-[8px] sm:text-[9px] font-bold uppercase tracking-widest leading-none">Gallery</span>
+    </a>
+    <a href="#summary"    aria-label="Resume"  class="nav-link group flex flex-col items-center gap-0.5">
+      <i class="fas fa-crown text-lg sm:text-xl" aria-hidden="true"></i>
+      <span class="text-[8px] sm:text-[9px] font-bold uppercase tracking-widest leading-none">Resume</span>
+    </a>
+  </nav>
+
+  <main id="main-content">
+  <section
+    id="hero"
+    aria-label="Hero — Introduction"
+    class="max-w-6xl mx-auto px-5 sm:px-8 pt-24 sm:pt-28 pb-28 sm:pb-36
+           flex flex-col-reverse md:flex-row items-center justify-between gap-12 relative"
+  >
+    <div class="bg-blob absolute inset-0 -z-10 pointer-events-none" aria-hidden="true"></div>
+
+    <div class="w-full md:w-[58%]" data-aos="fade-right">
+      <div class="inline-flex items-center gap-2 bg-white text-brand-primary font-bold
+                  px-5 py-2 rounded-full text-[10px] mb-7 shadow-md
+                  border border-brand-peach/60 uppercase tracking-[0.22em]">
+        <span aria-hidden="true">✨</span> Welcome to Cia's Dreamworld
+      </div>
+
+      <h1 class="text-[clamp(2.6rem,8vw,5.2rem)] font-playfair font-bold italic
+                 leading-[1.08] mb-5 text-brand-dark">
+        Aisyah Berlianti
+        <span class="text-brand-primary not-italic font-poppins
+                     text-[clamp(1.6rem,5vw,3.4rem)] font-extrabold
+                     tracking-tight block mt-3">(Cia)</span>
+      </h1>
+
+      <p class="text-brand-dark/70 text-base sm:text-lg leading-relaxed mb-9 max-w-md font-medium">
+        Information Technology Student @ UB.<br>
+        <span class="inline-block bg-brand-primary text-white font-bold text-xs sm:text-sm px-4 sm:px-5 py-1.5 rounded-full tracking-widest uppercase shadow-md border border-brand-peach">Product Manager & UX Researcher</span>
+        who transforms human stories into digital magic. 🎀
+      </p>
+
+      <a
+        href="#projects"
+        class="btn-primary inline-flex items-center gap-2 bg-transparent border border-brand-primary text-brand-primary
+               px-4 sm:px-5 py-1.5 sm:py-2
+               font-semibold text-xs sm:text-sm tracking-wide
+               hover:bg-brand-primary hover:text-white transition"
+      >
+        <i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i>
+        My Magic Work
+      </a>
+    </div>
+
+    <div class="w-full md:w-[42%] flex justify-center relative" data-aos="zoom-in" data-aos-delay="80">
+      <div class="absolute inset-0 bg-brand-peach/45 rounded-full blur-[90px] scale-150 pointer-events-none" aria-hidden="true"></div>
+
+      <div class="hero-photo-wrap relative z-10">
+        <img
+          src="assets/images/img_hero_ciaaa.jpg"
+          alt="Aisyah Berlianti (Cia) smiling, IT student and Product Manager"
+          class="relative z-10 w-64 h-64 sm:w-80 sm:h-80 md:w-[22rem] md:h-[22rem]
+                 object-cover rounded-[3rem]
+                 shadow-[0_30px_60px_rgba(224,87,119,0.2)]
+                 border-[7px] border-white
+                 rotate-2 hover:rotate-0
+                 transition duration-700"
+          width="352" height="352"
+          loading="eager"
+        >
+      </div>
+
+      <div
+        aria-label="Professional Event MC"
+        class="float-slow absolute -bottom-5 -left-6 sm:-left-10
+               bg-white/92 backdrop-blur-md p-3.5 rounded-3xl
+               shadow-xl z-20 border border-brand-peach/70"
+      >
+        <div class="flex items-center gap-3">
+          <span class="text-2xl sm:text-3xl leading-none" aria-hidden="true">🎤</span>
+          <div>
+            <p class="text-[8px] text-gray-400 font-bold uppercase tracking-tighter leading-tight">Professional</p>
+            <p class="text-xs font-extrabold text-brand-dark leading-none">Event MC</p>
+          </div>
+        </div>
+      </div>
+
+      <div
+        aria-label="Scholarship Awardee and Mentor"
+        class="float-fast absolute -top-8 -right-2 sm:-right-4
+               bg-white/92 backdrop-blur-md p-3.5 rounded-3xl
+               shadow-xl z-20 border border-brand-peach/70"
+      >
+        <div class="flex items-center gap-3">
+          <span class="text-2xl sm:text-3xl leading-none" aria-hidden="true">🌟</span>
+          <div>
+            <p class="text-[8px] text-gray-400 font-bold uppercase tracking-tighter leading-tight">Awardee &</p>
+            <p class="text-xs font-extrabold text-brand-dark leading-none">Scholarship Mentor</p>
+          </div>
+        </div>
+      </div>
+
+      <div
+        aria-label="Lifelong Self-Development Junkie"
+        class="float-slower absolute bottom-14 -right-8 sm:-right-12
+               bg-white/92 backdrop-blur-md p-3.5 rounded-3xl
+               shadow-xl z-20 border border-brand-peach/70"
+      >
+        <div class="flex items-center gap-3">
+          <span class="text-2xl sm:text-3xl leading-none" aria-hidden="true">📖</span>
+          <div>
+            <p class="text-[8px] text-gray-400 font-bold uppercase tracking-tighter leading-tight">Lifelong</p>
+            <p class="text-xs font-extrabold text-brand-dark leading-none">Self-Dev Junkie</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="about"
+    aria-label="About Cia"
+    class="section-glass py-24 sm:py-28 rounded-[3rem] sm:rounded-[4rem]
+           mx-3 sm:mx-8 md:mx-12 shadow-inner relative overflow-hidden"
+  >
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-2 gap-14 md:gap-20 items-center">
+
+      <div data-aos="fade-up">
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-playfair font-bold italic
+                   text-brand-dark mb-7 leading-tight">
+          Human Centered,<br>Tech Powered 🩰
+        </h2>
+        <p class="text-brand-dark/80 leading-relaxed mb-5 text-sm sm:text-base text-justify font-medium">
+          I believe tech is just a tool, but
+          <span class="text-brand-primary italic">empathy</span>
+          is the soul. My journey started with a microphone—learning to listen before I learned to lead.
+        </p>
+        <p class="text-brand-dark/80 leading-relaxed mb-9 text-sm sm:text-base text-justify font-medium">
+          As an ENFJ, I thrive at the intersection of human psychology and digital systems. From
+          <strong>Parlemen Remaja DPR RI</strong> to <strong>Raion Community</strong>, I focus on
+          building products that don't just work, but <em>feel right</em> for the people who use them.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-5 sm:gap-6" role="list" aria-label="Key highlights">
+          <div class="flex flex-col stat-shimmer" role="listitem">
+            <span class="text-xl sm:text-2xl font-bold text-brand-primary font-playfair" aria-label="0.5 percent scholarship acceptance rate">0.5%</span>
+            <span class="text-[9px] uppercase font-bold text-gray-400 leading-tight">Scholarship Acceptance Rate</span>
+          </div>
+          <div class="h-9 w-px bg-brand-peach" aria-hidden="true"></div>
+          <div class="flex flex-col stat-shimmer" role="listitem">
+            <span class="text-xl sm:text-2xl font-bold text-brand-primary font-playfair" aria-label="7 or more competition wins">7+</span>
+            <span class="text-[9px] uppercase font-bold text-gray-400 leading-tight">Competition Wins</span>
+          </div>
+          <div class="h-9 w-px bg-brand-peach" aria-hidden="true"></div>
+          <div class="flex flex-col stat-shimmer" role="listitem">
+            <span class="text-xl sm:text-2xl font-bold text-brand-primary font-playfair" aria-label="3 or more events as speaker or MC">3+</span>
+            <span class="text-[9px] uppercase font-bold text-gray-400 leading-tight">Events as Speaker/MC</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-8" data-aos="fade-up" data-aos-delay="180">
+        <div class="relative">
+          <img
+            src="assets/images/img_about_cia.jpg"
+            alt="Cia mentoring students at a community event"
+            class="w-full h-56 sm:h-64 object-cover rounded-[2.5rem]
+                   shadow-2xl border-4 border-white -rotate-2 hover:rotate-0
+                   transition duration-500"
+            width="600" height="256"
+            loading="lazy"
+          >
+          <div
+            aria-hidden="true"
+            class="absolute -bottom-4 -right-3 bg-brand-primary text-white
+                   px-5 py-1.5 rounded-full text-[9px] font-bold uppercase shadow-lg
+                   select-none"
+          >
+            200+ Mentees 🎀
+          </div>
+        </div>
+
+        <div class="bg-[#1DB954]/5 p-5 rounded-[2.5rem] flex items-center gap-5 border border-[#1DB954]/20">
+          <i class="fab fa-spotify text-[#1DB954] text-5xl" aria-hidden="true"></i>
+          <div class="flex-1">
+            <p class="text-[10px] font-bold text-brand-dark/40 uppercase mb-2">Soundtrack of my life</p>
+            <iframe style="border-radius:20px" src="https://open.spotify.com/embed/track/3HEfLSVUo9rxdD0JxbLAUU" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="experience"
+    aria-label="Organizational experience"
+    class="py-28 sm:py-32 relative overflow-hidden"
+  >
+    <div class="absolute top-0 right-0 w-80 sm:w-96 h-80 sm:h-96 bg-brand-peach/25 rounded-full blur-[100px] pointer-events-none" aria-hidden="true"></div>
+    <div class="absolute bottom-0 left-0 w-60 h-60 bg-brand-peach/15 rounded-full blur-[80px] pointer-events-none" aria-hidden="true"></div>
+
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 relative z-10">
+      <div class="text-center mb-14" data-aos="fade-up">
+        <h2 class="text-4xl sm:text-5xl font-playfair font-bold italic text-brand-dark mb-3">
+          Organizational Footprints 👠
+        </h2>
+        <p class="text-brand-dark/55 text-sm sm:text-base font-medium max-w-lg mx-auto">
+          Where I cast my spells and drive impact in the tech community.
+        </p>
+      </div>
+
+      <div class="space-y-7" role="list">
+
+        <article
+          class="exp-card p-7 sm:p-10 rounded-[2.5rem] sm:rounded-[3rem]"
+          data-aos="fade-up"
+          role="listitem"
+          aria-label="Product Manager and Business Dev at Raion Community"
+        >
+          <div class="flex flex-wrap justify-between items-start gap-3 mb-4">
+            <div>
+              <a href="https://www.instagram.com/raion_community/" class="interactive-heading inline-block" onclick="handleInstaClick(event,this)" role="button" aria-label="Open Raion Community Instagram in new tab">
+                <h3 class="text-xl sm:text-2xl font-poppins font-bold text-brand-dark">Product Manager & Business Dev</h3>
+              </a>
+              <p class="text-brand-primary font-bold text-xs uppercase tracking-widest mt-1">Raion Community · Malang</p>
+            </div>
+            <span class="bg-brand-light text-brand-primary px-4 py-1.5 rounded-full
+                         text-[9px] font-bold uppercase tracking-widest border border-brand-peach
+                         whitespace-nowrap self-start">
+              Mar 2026 – Present
+            </span>
+          </div>
+          <p class="text-brand-dark/75 text-sm font-medium leading-relaxed mb-6">
+            Taking on a dual mandate to bridge user-centric design with scalable business growth. As a Product Manager, I am deeply passionate about utilizing Design Thinking to transform complex user insights into strategic roadmaps that deliver strong business value. 
+            Simultaneously, serving on the Business Development Team for Raion's Software House, I focus on impact projection, client relations, and market positioning to continuously expand the reach and profitability of our tech innovations.
+          </p>
+          <ul class="flex flex-wrap gap-2" aria-label="Skills used">
+            <li class="text-[9px] font-bold text-gray-500 uppercase bg-white px-4 py-2 rounded-full shadow-sm">Product Management</li>
+            <li class="text-[9px] font-bold text-gray-500 uppercase bg-white px-4 py-2 rounded-full shadow-sm">Critical Thinking</li>
+            <li class="text-[9px] font-bold text-gray-500 uppercase bg-white px-4 py-2 rounded-full shadow-sm">B2B Strategy</li>
+          </ul>
+        </article>
+
+        <article
+          class="exp-card p-7 sm:p-10 rounded-[2.5rem] sm:rounded-[3rem]"
+          data-aos="fade-up" data-aos-delay="80"
+          role="listitem"
+          aria-label="Manager of External Public Relations at DevGirls FILKOM"
+        >
+          <div class="flex flex-wrap justify-between items-start gap-3 mb-4">
+            <div>
+              <a href="https://www.instagram.com/devgirls.filkom/" class="interactive-heading inline-block" onclick="handleInstaClick(event,this)" role="button" aria-label="Open DevGirls Instagram in new tab">
+                <h3 class="text-xl sm:text-2xl font-poppins font-bold text-brand-dark">Manager of External Public & Comm</h3>
+              </a>
+              <p class="text-brand-primary font-bold text-xs uppercase tracking-widest mt-1">DevGirls FILKOM · Malang</p>
+            </div>
+            <span class="bg-brand-light text-brand-primary px-4 py-1.5 rounded-full
+                         text-[9px] font-bold uppercase tracking-widest border border-brand-peach
+                         whitespace-nowrap self-start">
+              Mar 2026 – Present
+            </span>
+          </div>
+          <p class="text-brand-dark/75 text-sm font-medium leading-relaxed mb-6">
+            Directing external relations and crafting compelling narratives to empower women in tech. Responsible for
+            executing comprehensive content strategies, social media planning, and building meaningful partnerships
+            across communities.
+          </p>
+          <ul class="flex flex-wrap gap-2" aria-label="Skills used">
+            <li class="text-[9px] font-bold text-gray-500 uppercase bg-white px-4 py-2 rounded-full shadow-sm">Content Strategy</li>
+            <li class="text-[9px] font-bold text-gray-500 uppercase bg-white px-4 py-2 rounded-full shadow-sm">Content Planning</li>
+            <li class="text-[9px] font-bold text-gray-500 uppercase bg-white px-4 py-2 rounded-full shadow-sm">Public Relations</li>
+          </ul>
+        </article>
+
+        <article
+          class="exp-card-teal p-7 sm:p-10 rounded-[2.5rem] sm:rounded-[3rem] group"
+          data-aos="fade-up" data-aos-delay="160"
+          role="listitem"
+          aria-label="Statistical Agent and Creative Media CO at BPS UB — click to view showcase"
+          tabindex="0"
+          onclick="openModal('modal-pojok')"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('modal-pojok')}"
+        >
+          <div class="flex flex-wrap justify-between items-start gap-3 mb-4">
+            <div>
+              <a href="https://www.instagram.com/pojokstatistik_ub/" class="interactive-heading inline-block" onclick="handleInstaClick(event,this)" role="button" aria-label="Open Pojok Statistik Instagram in new tab">
+                <h3 class="text-xl sm:text-2xl font-poppins font-bold text-brand-dark
+                           group-hover:text-[#0093A8] transition duration-300">
+                  Statistical Agent & CO Creative Media
+                </h3>
+              </a>
+              <p class="text-[#0093A8] font-bold text-xs uppercase tracking-widest mt-1">
+                Badan Pusat Statistik (BPS) UB · Malang
+              </p>
+            </div>
+            <span class="bg-white text-[#0093A8] px-4 py-1.5 rounded-full
+                         text-[9px] font-bold uppercase tracking-widest border border-[#0093A8]/30
+                         whitespace-nowrap self-start">
+              Feb 2026 – Present
+            </span>
+          </div>
+          <p class="text-brand-dark/75 text-sm font-medium leading-relaxed mb-6">
+            Selected to manage the <strong>"Best Pojok Statistik in Indonesia"</strong>. Besides providing statistical
+            consulting, I serve as CO Creative Media, designing visually engaging infographics and videographics to
+            translate complex official datasets into accessible content for the public.
+          </p>
+          <div class="flex flex-wrap justify-between items-center
+                      border-t border-[#0093A8]/20 pt-5 gap-3">
+            <ul class="flex flex-wrap gap-2" aria-label="Skills used">
+              <li class="text-[9px] font-bold text-[#0093A8] uppercase bg-white px-4 py-2 rounded-full shadow-sm">UI/UX Design</li>
+              <li class="text-[9px] font-bold text-[#0093A8] uppercase bg-white px-4 py-2 rounded-full shadow-sm">Data Visualisation</li>
+            </ul>
+            <span aria-hidden="true"
+              class="inline-flex items-center gap-2 bg-[#0093A8] text-white
+                     px-5 py-2.5 rounded-full text-[10px] font-bold uppercase tracking-wider
+                     group-hover:bg-[#007A8C] transition shadow-md"
+            >
+              <i class="fas fa-eye"></i> View Showcase
+            </span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="projects"
+    aria-label="Selected projects"
+    class="py-20 sm:py-24 relative overflow-hidden"
+  >
+    <div class="absolute top-16 left-8 text-6xl sm:text-7xl opacity-35 pan-cloud pointer-events-none select-none" aria-hidden="true">☁️</div>
+    <div class="absolute top-56 right-16 text-8xl sm:text-9xl opacity-18 pan-cloud pointer-events-none select-none" style="animation-delay:-15s" aria-hidden="true">☁️</div>
+    <div class="absolute bottom-16 left-1/4 text-5xl sm:text-6xl opacity-25 pan-cloud pointer-events-none select-none" style="animation-delay:-5s" aria-hidden="true">☁️</div>
+
+    <div class="text-center mb-12 sm:mb-16 relative z-10 px-5" data-aos="fade-up">
+      <h2 class="text-4xl sm:text-5xl font-playfair font-bold italic text-brand-dark mb-4">
+        The Magic Factory 🌸
+      </h2>
+      <p class="text-brand-dark/45 text-xs sm:text-sm font-semibold uppercase tracking-widest animate-pulse mb-2">
+        Scroll horizontally to explore my magic →
+      </p>
+      <div class="w-20 h-1 bg-brand-peach rounded-full mx-auto"></div>
+    </div>
+
+    <div
+      role="list"
+      aria-label="Project cards — scroll horizontally"
+      class="flex overflow-x-auto gap-7 sm:gap-10 px-6 sm:px-16 md:px-20
+             pb-16 sm:pb-20 pt-4 hide-scroll snap-x snap-mandatory relative z-20"
+    >
+
+      <article
+        role="listitem"
+        tabindex="0"
+        aria-label="Curhat Finder — click to view details"
+        class="project-card min-w-[300px] sm:min-w-[340px] md:min-w-[420px]
+               snap-center rounded-[2.5rem] sm:rounded-[3rem]
+               overflow-hidden border border-brand-peach flex flex-col h-[480px] sm:h-[520px]"
+        onclick="openModal('modal-curhat')"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('modal-curhat')}"
+      >
+        <div class="h-48 sm:h-56 bg-[#FAD5E1] relative overflow-hidden">
+          <img
+            src="assets/images/img_proj_curhat.png"
+            alt="Curhat Finder app — anonymous peer counseling interface"
+            class="w-full h-full object-cover opacity-90 mix-blend-multiply
+                   transition duration-700 hover:scale-110"
+            loading="lazy" width="420" height="224"
+          >
+          <div aria-hidden="true"
+            class="absolute top-4 left-4 bg-brand-primary text-white
+                   text-[8px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wide">
+            RAION Member
+          </div>
+          <a
+            href="https://github.com"
+            target="_blank" rel="noopener noreferrer"
+            aria-label="Curhat Finder on GitHub"
+            onclick="event.stopPropagation()"
+            class="absolute top-4 right-4 w-9 h-9 bg-white rounded-full
+                   flex items-center justify-center text-brand-dark hover:text-brand-primary
+                   shadow-md transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-primary"
+          >
+            <i class="fab fa-github text-lg" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="p-6 sm:p-8 flex flex-col flex-grow">
+          <h3 class="font-poppins font-bold text-xl sm:text-2xl text-brand-dark mb-3">Curhat Finder</h3>
+          <p class="text-brand-dark/65 text-xs sm:text-sm mb-6 leading-relaxed font-medium">
+           An anonymous peer-support platform driven by behavioral research, designed to combat student loneliness, break the mental health stigma, and democratize access to campus counselors.
+          </p>
+          <div class="mt-auto pt-5 border-t border-brand-peach/30">
+            <span class="text-brand-primary text-[10px] sm:text-xs font-bold uppercase tracking-wider flex items-center gap-2" aria-hidden="true">
+              View Magic <i class="fas fa-sparkles"></i>
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <article
+        role="listitem"
+        tabindex="0"
+        aria-label="SheRise Web — click to view details"
+        class="project-card min-w-[300px] sm:min-w-[340px] md:min-w-[420px]
+               snap-center rounded-[2.5rem] sm:rounded-[3rem]
+               overflow-hidden border border-brand-peach flex flex-col h-[480px] sm:h-[520px]"
+        onclick="openModal('modal-sherise')"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('modal-sherise')}"
+      >
+        <div class="h-48 sm:h-56 bg-[#FFE4E1] relative overflow-hidden">
+          <img
+            src="assets/images/img_proj_sherise.png.png"
+            alt="SheRise Web — platform for young women to document milestones"
+            class="w-full h-full object-cover opacity-90 mix-blend-multiply
+                   transition duration-700 hover:scale-110"
+            loading="lazy" width="420" height="224"
+          >
+          <div aria-hidden="true"
+            class="absolute top-4 left-4 bg-brand-primary text-white
+                   text-[8px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wide">
+            DDAP Project
+          </div>
+          <a
+            href="https://github.com"
+            target="_blank" rel="noopener noreferrer"
+            aria-label="SheRise on GitHub"
+            onclick="event.stopPropagation()"
+            class="absolute top-4 right-4 w-9 h-9 bg-white rounded-full
+                   flex items-center justify-center text-brand-dark hover:text-brand-primary
+                   shadow-md transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-primary"
+          >
+            <i class="fab fa-github text-lg" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="p-6 sm:p-8 flex flex-col flex-grow">
+          <h3 class="font-poppins font-bold text-xl sm:text-2xl text-brand-dark mb-3">SheRise Web</h3>
+          <p class="text-brand-dark/65 text-xs sm:text-sm mb-6 leading-relaxed font-medium">
+            A sanctuary for young women to document milestones, find role models, and navigate their professional stories.
+          </p>
+          <div class="mt-auto pt-5 border-t border-brand-peach/30">
+            <span class="text-brand-primary text-[10px] sm:text-xs font-bold uppercase tracking-wider flex items-center gap-2" aria-hidden="true">
+              View Magic <i class="fas fa-sparkles"></i>
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <article
+        role="listitem"
+        tabindex="0"
+        aria-label="SiKembang App — click to view details"
+        class="project-card min-w-[300px] sm:min-w-[340px] md:min-w-[420px]
+               snap-center rounded-[2.5rem] sm:rounded-[3rem]
+               overflow-hidden border border-brand-peach flex flex-col h-[480px] sm:h-[520px]"
+        onclick="openModal('modal-sikembang')"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('modal-sikembang')}"
+      >
+        <div class="h-48 sm:h-56 bg-[#D3F1F6] relative overflow-hidden">
+          <img
+            src="assets/images/img_proj_sikembang.png"
+            alt="SiKembang — pregnancy companion app UI"
+            class="w-full h-full object-cover opacity-90 mix-blend-multiply
+                   transition duration-700 hover:scale-110"
+            loading="lazy" width="420" height="224"
+          >
+          <div aria-hidden="true"
+            class="absolute top-4 left-4 bg-[#0093A8] text-white
+                   text-[8px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wide">
+            UX Competition
+          </div>
+          <a
+            href="https://github.com"
+            target="_blank" rel="noopener noreferrer"
+            aria-label="SiKembang on GitHub"
+            onclick="event.stopPropagation()"
+            class="absolute top-4 right-4 w-9 h-9 bg-white rounded-full
+                   flex items-center justify-center text-brand-dark hover:text-brand-primary
+                   shadow-md transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-primary"
+          >
+            <i class="fab fa-github text-lg" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="p-6 sm:p-8 flex flex-col flex-grow">
+          <h3 class="font-poppins font-bold text-xl sm:text-2xl text-brand-dark mb-3">SiKembang App</h3>
+          <p class="text-brand-dark/65 text-xs sm:text-sm mb-6 leading-relaxed font-medium">
+            Pregnancy companion app aimed at improving maternal health literacy to fight stunting from day zero.
+          </p>
+          <div class="mt-auto pt-5 border-t border-brand-peach/30">
+            <span class="text-brand-primary text-[10px] sm:text-xs font-bold uppercase tracking-wider flex items-center gap-2" aria-hidden="true">
+              View Magic <i class="fas fa-sparkles"></i>
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <article
+        role="listitem"
+        tabindex="0"
+        aria-label="GrowPlant App — click to view details"
+        class="project-card min-w-[300px] sm:min-w-[340px] md:min-w-[420px]
+               snap-center rounded-[2.5rem] sm:rounded-[3rem]
+               overflow-hidden border border-brand-peach flex flex-col h-[480px] sm:h-[520px]"
+        onclick="openModal('modal-growplant')"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('modal-growplant')}"
+      >
+        <div class="h-48 sm:h-56 bg-[#E2F0D9] relative overflow-hidden">
+          <img
+            src="assets/images/img_proj_growplant.png"
+            alt="GrowPlant — urban gardening step-by-step app UI"
+            class="w-full h-full object-cover opacity-90 mix-blend-multiply
+                   transition duration-700 hover:scale-110"
+            loading="lazy" width="420" height="224"
+          >
+          <div aria-hidden="true"
+            class="absolute top-4 left-4 bg-[#4CAF50] text-white
+                   text-[8px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wide">
+            RAION Intern
+          </div>
+          <a
+            href="https://github.com"
+            target="_blank" rel="noopener noreferrer"
+            aria-label="GrowPlant on GitHub"
+            onclick="event.stopPropagation()"
+            class="absolute top-4 right-4 w-9 h-9 bg-white rounded-full
+                   flex items-center justify-center text-brand-dark hover:text-brand-primary
+                   shadow-md transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-primary"
+          >
+            <i class="fab fa-github text-lg" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="p-6 sm:p-8 flex flex-col flex-grow">
+          <h3 class="font-poppins font-bold text-xl sm:text-2xl text-brand-dark mb-3">GrowPlant App</h3>
+          <p class="text-brand-dark/65 text-xs sm:text-sm mb-6 leading-relaxed font-medium">
+            Step-by-step growing companion helping beginners master urban gardening without information overload.
+          </p>
+          <div class="mt-auto pt-5 border-t border-brand-peach/30">
+            <span class="text-brand-primary text-[10px] sm:text-xs font-bold uppercase tracking-wider flex items-center gap-2" aria-hidden="true">
+              View Magic <i class="fas fa-sparkles"></i>
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <article
+        role="listitem"
+        tabindex="0"
+        aria-label="Onkyverse — click to view details"
+        class="project-card min-w-[300px] sm:min-w-[340px] md:min-w-[420px]
+               snap-center rounded-[2.5rem] sm:rounded-[3rem]
+               overflow-hidden border border-brand-peach flex flex-col h-[480px] sm:h-[520px]"
+        onclick="openModal('modal-onkyverse')"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('modal-onkyverse')}"
+      >
+        <div class="h-48 sm:h-56 bg-[#EBE9FE] relative overflow-hidden">
+          <img
+            src="assets/images/img_proj_onkyverse.png"
+            alt="Onkyverse — gamified cancer prevention health app for pre-teens"
+            class="w-full h-full object-cover opacity-90 mix-blend-multiply
+                   transition duration-700 hover:scale-110"
+            loading="lazy" width="420" height="224"
+          >
+          <div aria-hidden="true"
+            class="absolute top-4 left-4 bg-[#6B46C1] text-white
+                   text-[8px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wide">
+            Competition
+          </div>
+          <a
+            href="https://github.com"
+            target="_blank" rel="noopener noreferrer"
+            aria-label="Onkyverse on GitHub"
+            onclick="event.stopPropagation()"
+            class="absolute top-4 right-4 w-9 h-9 bg-white rounded-full
+                   flex items-center justify-center text-brand-dark hover:text-brand-primary
+                   shadow-md transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-primary"
+          >
+            <i class="fab fa-github text-lg" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="p-6 sm:p-8 flex flex-col flex-grow">
+          <h3 class="font-poppins font-bold text-xl sm:text-2xl text-brand-dark mb-3">Onkyverse</h3>
+          <p class="text-brand-dark/65 text-xs sm:text-sm mb-6 leading-relaxed font-medium">
+            Interactive Health Adventure platform transforming preventive cancer education for pre-teens using gamification.
+          </p>
+          <div class="mt-auto pt-5 border-t border-brand-peach/30">
+            <span class="text-brand-primary text-[10px] sm:text-xs font-bold uppercase tracking-wider flex items-center gap-2" aria-hidden="true">
+              View Magic <i class="fas fa-sparkles"></i>
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <div class="min-w-[4rem] sm:min-w-[5rem] flex-shrink-0" aria-hidden="true"></div>
+    </div>
+
+    <div class="absolute bottom-8 right-[12%] text-5xl sm:text-6xl z-10 animate-bounce cursor-default select-none pointer-events-none" aria-hidden="true" role="img" aria-label="">🐱</div>
+  </section>
+
+  <section
+    id="awards"
+    aria-label="Awards and Recognition"
+    class="py-24 sm:py-28 relative overflow-hidden"
+  >
+    <div class="absolute top-10 left-10 w-64 sm:w-80 h-64 sm:h-80 bg-brand-peach/20 rounded-full blur-[80px] pointer-events-none" aria-hidden="true"></div>
+    
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 relative z-10">
+      <div class="text-center mb-14 sm:mb-16" data-aos="fade-up">
+        <h2 class="text-4xl sm:text-5xl font-playfair font-bold italic text-brand-dark mb-4">
+          Awards & Recognition 🏆
+        </h2>
+        <p class="text-brand-dark/55 text-sm sm:text-base font-medium max-w-lg mx-auto">
+          A track record of excellence in creative strategy, product ideation, and public speaking.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6" role="list">
+        
+        <article class="bg-white/60 backdrop-blur-md p-6 sm:p-8 rounded-[2rem] border border-brand-peach shadow-sm hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(224,87,119,0.12)] transition duration-500 flex items-start gap-4" data-aos="fade-up" role="listitem">
+          <div class="w-12 h-12 rounded-full bg-brand-primary/10 flex items-center justify-center text-brand-primary text-xl flex-shrink-0">
+            <i class="fas fa-medal" aria-hidden="true"></i>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-poppins font-bold text-brand-dark leading-tight mb-1">Juara 2 EXACT Essay Cup Nasional</h3>
+            <p class="text-brand-primary font-bold text-[10px] uppercase tracking-wider mb-2">UIN Sunan Kalijaga · 2025</p>
+            <p class="text-brand-dark/60 text-xs font-medium">Demonstrated critical thinking and strategic problem-solving in a national-level essay competition.</p>
+          </div>
+        </article>
+
+        <article class="bg-white/60 backdrop-blur-md p-6 sm:p-8 rounded-[2rem] border border-brand-peach shadow-sm hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(224,87,119,0.12)] transition duration-500 flex items-start gap-4" data-aos="fade-up" data-aos-delay="100" role="listitem">
+          <div class="w-12 h-12 rounded-full bg-brand-primary/10 flex items-center justify-center text-brand-primary text-xl flex-shrink-0">
+            <i class="fas fa-video" aria-hidden="true"></i>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-poppins font-bold text-brand-dark leading-tight mb-1">Juara 2 Creative Reels Instagram</h3>
+            <p class="text-brand-primary font-bold text-[10px] uppercase tracking-wider mb-2">BPKH x Baznas x TNI AL · 2024</p>
+            <p class="text-brand-dark/60 text-xs font-medium">Showcased digital content strategy and creative media planning for a major institutional collaboration.</p>
+          </div>
+        </article>
+
+        <article class="bg-white/60 backdrop-blur-md p-6 sm:p-8 rounded-[2rem] border border-brand-peach shadow-sm hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(224,87,119,0.12)] transition duration-500 flex items-start gap-4" data-aos="fade-up" data-aos-delay="150" role="listitem">
+          <div class="w-12 h-12 rounded-full bg-brand-primary/10 flex items-center justify-center text-brand-primary text-xl flex-shrink-0">
+            <i class="fas fa-palette" aria-hidden="true"></i>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-poppins font-bold text-brand-dark leading-tight mb-1">Reward and Recognition Award at Aiesec Future Leaders Summit</h3>
+            <p class="text-brand-primary font-bold text-[10px] uppercase tracking-wider mb-2">AIESEC In Universitas Brawijaya · 2025</p>
+            <p class="text-brand-dark/60 text-xs font-medium">Acknowledged for maintaining high standards of performance and fostering positive growth within the organizational environment.</p>
+          </div>
+        </article>
+
+        <article class="bg-white/60 backdrop-blur-md p-6 sm:p-8 rounded-[2rem] border border-brand-peach shadow-sm hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(224,87,119,0.12)] transition duration-500 flex items-start gap-4" data-aos="fade-up" data-aos-delay="200" role="listitem">
+          <div class="w-12 h-12 rounded-full bg-brand-primary/10 flex items-center justify-center text-brand-primary text-xl flex-shrink-0">
+            <i class="fas fa-microphone-alt" aria-hidden="true"></i>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-poppins font-bold text-brand-dark leading-tight mb-1">Public Speaking & Debate Champion</h3>
+            <p class="text-brand-primary font-bold text-[10px] uppercase tracking-wider mb-2">Multiple Institutions · 2020–2022</p>
+            <p class="text-brand-dark/60 text-xs font-medium">Secured Juara 1 Lomba Debat Bahasa Indonesia, Juara 2 Pidato Bahasa Arab, and Juara 3 Story Telling.</p>
+          </div>
+        </article>
+        
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="gallery"
+    aria-label="Spotlight milestones gallery"
+    class="py-28 sm:py-32 bg-white/48 backdrop-blur-lg border-y border-brand-peach/22 relative"
+  >
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="text-center mb-16 sm:mb-20" data-aos="fade-up">
+        <h2 class="text-4xl sm:text-5xl font-playfair font-bold italic text-brand-dark mb-4">
+          Spotlight Milestones 🦢
+        </h2>
+        <p class="text-brand-dark/45 text-sm sm:text-base font-medium max-w-lg mx-auto italic">
+          Capturing moments of growth, service, and recognition.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+
+        <figure
+          class="gallery-item rounded-[2.5rem] sm:rounded-[3rem] h-72 sm:h-80 relative"
+          data-aos="zoom-in"
+        >
+          <img
+            src="assets/images/img_gal_beasiswa.jpg"
+            alt="Cia receiving the Glow and Lovely Bintang scholarship award"
+            class="w-full h-full object-cover"
+            loading="lazy" width="480" height="320"
+          >
+          <figcaption class="gallery-overlay">
+            <span class="text-white text-[9px] font-bold uppercase tracking-widest mb-2 flex items-center gap-1.5">
+              <i class="fas fa-crown" aria-hidden="true"></i> Awardee
+            </span>
+            <h4 class="text-white font-poppins font-bold text-lg sm:text-xl mb-1.5">Glow & Lovely Bintang</h4>
+            <p class="text-white/75 text-xs font-medium">Selected from 18,000+ applicants for impactful social contribution.</p>
+          </figcaption>
+        </figure>
+
+        <figure
+          class="gallery-item rounded-[2.5rem] sm:rounded-[3rem] h-72 sm:h-80 relative"
+          data-aos="zoom-in" data-aos-delay="100"
+        >
+          <img
+            src="assets/images/img_gal_mc.png"
+            alt="Cia speaking and hosting a professional tech seminar as an MC"
+            class="w-full h-full object-cover"
+            loading="lazy" width="480" height="320"
+          >
+          <figcaption class="gallery-overlay">
+            <span class="text-white text-[9px] font-bold uppercase tracking-widest mb-2 flex items-center gap-1.5">
+              <i class="fas fa-microphone" aria-hidden="true"></i> Speaker
+            </span>
+            <h4 class="text-white font-poppins font-bold text-lg sm:text-xl mb-1.5">Professional Hosting</h4>
+            <p class="text-white/75 text-xs font-medium">Leading tech seminars and community empowerment sessions as an MC.</p>
+          </figcaption>
+        </figure>
+
+        <figure
+          class="gallery-item rounded-[2.5rem] sm:rounded-[3rem] h-72 sm:h-80 relative sm:col-span-2 lg:col-span-1"
+          data-aos="zoom-in" data-aos-delay="200"
+        >
+          <img
+            src="assets/images/img_gal_parlemen.png"
+            alt="Cia representing DKI Jakarta at Parlemen Remaja DPR RI national session"
+            class="w-full h-full object-cover"
+            loading="lazy" width="480" height="320"
+          >
+          <figcaption class="gallery-overlay">
+            <span class="text-white text-[9px] font-bold uppercase tracking-widest mb-2 flex items-center gap-1.5">
+              <i class="fas fa-landmark" aria-hidden="true"></i> Leadership
+            </span>
+            <h4 class="text-white font-poppins font-bold text-lg sm:text-xl mb-1.5">Parlemen Remaja RI</h4>
+            <p class="text-white/75 text-xs font-medium">Representing DKI Jakarta in national legislative simulations.</p>
+          </figcaption>
+        </figure>
+
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="summary"
+    aria-label="Resume — skills and background"
+    class="py-28 sm:py-32 max-w-6xl mx-auto px-5 sm:px-8 relative"
+  >
+    <div class="it-girl-card rounded-[3.5rem] sm:rounded-[4rem] p-8 sm:p-14 md:p-20 relative" data-aos="fade-up">
+
+      <div class="castle-corner corner-tl" aria-hidden="true"></div>
+      <div class="castle-corner corner-br" aria-hidden="true"></div>
+
+      <header class="text-center mb-14 sm:mb-16">
+        <i class="fas fa-crown text-brand-primary text-3xl sm:text-4xl mb-4 drop-shadow-lg" aria-hidden="true"></i>
+        <h2 class="text-4xl sm:text-5xl font-playfair font-bold italic text-brand-dark mb-3 tracking-tight">
+          My Royal Repertoire 🏰
+        </h2>
+        <div class="flex items-center justify-center gap-3" aria-hidden="true">
+          <div class="h-px w-10 bg-brand-peach"></div>
+          <p class="text-[9px] font-bold uppercase text-brand-primary tracking-[0.4em]">Skills & Legacy</p>
+          <div class="h-px w-10 bg-brand-peach"></div>
+        </div>
+      </header>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16 relative z-10">
+
+        <div class="space-y-10 sm:space-y-12">
+
+          <div>
+            <h3 class="text-lg sm:text-xl font-playfair font-bold text-brand-dark mb-5 flex items-center gap-3">
+              <i class="fas fa-star text-brand-primary text-xs" aria-hidden="true"></i>
+              Magician's Toolkit
+              <span class="text-xs italic font-normal text-gray-400 opacity-55">(Hard Skills)</span>
+            </h3>
+            <ul class="flex flex-wrap gap-3" aria-label="Hard skills">
+              <li><span class="princess-badge px-5 py-2.5 rounded-full text-[10px] sm:text-xs font-bold font-poppins uppercase tracking-wider text-brand-dark">Product Management</span></li>
+              <li><span class="princess-badge px-5 py-2.5 rounded-full text-[10px] sm:text-xs font-bold font-poppins uppercase tracking-wider text-brand-dark">UX Research</span></li>
+              <li><span class="princess-badge px-5 py-2.5 rounded-full text-[10px] sm:text-xs font-bold font-poppins uppercase tracking-wider text-brand-dark">UI Design</span></li>
+              <li><span class="princess-badge px-5 py-2.5 rounded-full text-[10px] sm:text-xs font-bold font-poppins uppercase tracking-wider text-brand-dark">Figma ✨</span></li>
+              <li><span class="princess-badge px-5 py-2.5 rounded-full text-[10px] sm:text-xs font-bold font-poppins uppercase tracking-wider text-brand-dark">Python</span></li>
+              <li><span class="princess-badge px-5 py-2.5 rounded-full text-[10px] sm:text-xs font-bold font-poppins uppercase tracking-wider text-brand-dark">PRD Dev</span></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-lg sm:text-xl font-playfair font-bold text-brand-dark mb-5 flex items-center gap-3">
+              <i class="fas fa-wand-sparkles text-brand-primary text-xs" aria-hidden="true"></i>
+              Social Spells
+              <span class="text-xs italic font-normal text-gray-400 opacity-55">(Soft Skills)</span>
+            </h3>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4" aria-label="Soft skills">
+              <li class="bg-white/45 p-3.5 sm:p-4 rounded-2xl border border-brand-peach/35 text-xs sm:text-sm font-bold flex items-center gap-3">
+                <span class="text-base sm:text-lg" aria-hidden="true">🎤</span> Public Speaking
+              </li>
+              <li class="bg-white/45 p-3.5 sm:p-4 rounded-2xl border border-brand-peach/35 text-xs sm:text-sm font-bold flex items-center gap-3">
+                <span class="text-base sm:text-lg" aria-hidden="true">🤝</span> Stakeholder Management
+              </li>
+              <li class="bg-white/45 p-3.5 sm:p-4 rounded-2xl border border-brand-peach/35 text-xs sm:text-sm font-bold flex items-center gap-3">
+                <span class="text-base sm:text-lg" aria-hidden="true">🧠</span> Critical Thinking
+              </li>
+              <li class="bg-white/45 p-3.5 sm:p-4 rounded-2xl border border-brand-peach/35 text-xs sm:text-sm font-bold flex items-center gap-3">
+                <span class="text-base sm:text-lg" aria-hidden="true">🎀</span> Mentoring & Empathy
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="space-y-10 sm:space-y-12">
+
+          <div>
+            <h3 class="text-lg sm:text-xl font-playfair font-bold text-brand-dark mb-5 flex items-center gap-3">
+              <i class="fas fa-school text-brand-primary text-xs" aria-hidden="true"></i>
+              Royal Academy
+            </h3>
+            <div class="bg-white/82 p-5 sm:p-6 rounded-3xl border border-brand-peach shadow-sm relative overflow-hidden">
+              <div class="absolute -right-4 -bottom-4 text-6xl sm:text-7xl opacity-[0.04] select-none" aria-hidden="true">🏛️</div>
+              <a href="https://filkom.ub.ac.id/s1-ti/" target="_blank" rel="noopener noreferrer" class="inline-block group">
+                <h4 class="font-poppins font-extrabold text-brand-dark text-base sm:text-lg mb-1 group-hover:text-brand-primary transition">Universitas Brawijaya</h4>
+              </a>
+              <p class="text-brand-primary font-bold text-[10px] sm:text-xs uppercase tracking-wider mb-1.5">B.IT · Information Technology</p>
+              <p class="text-gray-500 text-[9px] sm:text-[10px] font-bold">FILKOM · Class of 2029</p>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-lg sm:text-xl font-playfair font-bold text-brand-dark mb-5 flex items-center gap-3">
+              <i class="fas fa-certificate text-brand-primary text-xs" aria-hidden="true"></i>
+              Seal of Excellence
+            </h3>
+            <ul class="space-y-3 sm:space-y-4" aria-label="Language certifications">
+              <li class="bg-white/45 p-3.5 sm:p-4 rounded-2xl border border-brand-peach/35 flex justify-between items-center group">
+                <div>
+                  <p class="text-xs font-bold text-brand-dark">Indonesian (Native)</p>
+                  <p class="text-[9px] text-brand-primary font-bold mt-0.5">UKBI Score: 682 · Sangat Unggul</p>
+                </div>
+                <i class="fas fa-circle-check text-brand-primary opacity-45 group-hover:opacity-100 transition" aria-hidden="true"></i>
+              </li>
+              <li class="bg-white/45 p-3.5 sm:p-4 rounded-2xl border border-brand-peach/35 flex justify-between items-center group">
+                <div>
+                  <p class="text-xs font-bold text-brand-dark">English (Professional)</p>
+                  <p class="text-[9px] text-brand-primary font-bold mt-0.5">Duolingo Score: 129</p>
+                </div>
+                <i class="fas fa-circle-check text-brand-primary opacity-45 group-hover:opacity-100 transition" aria-hidden="true"></i>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer
+    id="contact"
+    aria-label="Contact and social links"
+    class="bg-[#2E0818] pt-28 sm:pt-32 pb-36 sm:pb-44 text-brand-light relative overflow-hidden"
+  >
+    <div class="absolute top-8 right-8 text-3xl sm:text-4xl opacity-[0.08] rotate-12 select-none" aria-hidden="true">🎀</div>
+    <div class="absolute bottom-36 left-12 text-4xl sm:text-5xl opacity-[0.08] -rotate-12 select-none" aria-hidden="true">✨</div>
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_110%,rgba(224,87,119,0.12),transparent)] pointer-events-none" aria-hidden="true"></div>
+
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 text-center relative z-10" data-aos="fade-up">
+      <h2 class="text-4xl sm:text-5xl md:text-6xl font-playfair font-bold italic mb-7 tracking-tighter">
+        Let's Craft Magic Together 💌
+      </h2>
+      <p class="text-brand-peach/75 text-base sm:text-lg mb-10 sm:mb-12 max-w-lg mx-auto font-medium">
+        Ready to discuss product strategy, book an MC, or talk about self-growth?<br>
+        My castle's gates are open.
+      </p>
+
+      <a
+        href="mailto:haisyahrlaf@student.ub.ac.id"
+        class="btn-primary inline-block bg-brand-primary text-white
+               px-10 sm:px-14 py-4 sm:py-5 rounded-full font-bold text-base sm:text-lg
+               mb-14 sm:mb-16 shadow-[0_15px_40px_rgba(224,87,119,0.45)]"
+        aria-label="Send an email to Cia at haisyahrlaf@student.ub.ac.id"
+      >
+        Send a Royal Message <i class="fas fa-paper-plane ml-2" aria-hidden="true"></i>
+      </a>
+
+      <nav aria-label="Social media links" class="flex justify-center gap-5 sm:gap-8 mb-16 sm:mb-20">
+        <a href="https://www.linkedin.com/in/aisyahberlianti/" target="_blank" rel="noopener noreferrer"
+           class="social-btn" aria-label="Cia's LinkedIn profile">
+          <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+        </a>
+        <a href="https://www.instagram.com/aisyahrlaf/" target="_blank" rel="noopener noreferrer"
+           class="social-btn" aria-label="Cia's Instagram profile">
+          <i class="fab fa-instagram" aria-hidden="true"></i>
+        </a>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer"
+           class="social-btn" aria-label="Cia's GitHub profile">
+          <i class="fab fa-github" aria-hidden="true"></i>
+        </a>
+      </nav>
+
+      <div class="border-t border-white/[0.06] pt-8 sm:pt-10">
+        <p class="text-[9px] sm:text-[10px] uppercase font-bold tracking-[0.45em] text-brand-peach/35">
+          © 2026 Aisyah Berlianti Afriandi · Built with love and stardust
+        </p>
+      </div>
+    </div>
+  </footer>
+
+
+  <div
+    id="modal-pojok"
+    class="modal hidden fixed inset-0 z-[150] bg-[#2E0818]/88 backdrop-blur-xl
+           flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-pojok-title"
+  >
+    <div class="modal-content bg-white w-full max-w-4xl rounded-[3.5rem] shadow-2xl
+                overflow-hidden relative max-h-[90vh] flex flex-col">
+      <button
+        onclick="closeModal('modal-pojok')"
+        class="absolute top-5 right-5 w-11 h-11 rounded-full bg-[#E0F7FA] text-[#0093A8]
+               hover:bg-[#0093A8] hover:text-white transition flex items-center justify-center
+               z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0093A8]"
+        aria-label="Close BPS showcase modal"
+      >
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+
+      <div class="overflow-y-auto p-8 sm:p-12 md:p-14">
+        <span class="bg-[#E0F7FA] text-[#0093A8] px-4 py-1.5 rounded-full
+                     text-[9px] font-bold uppercase tracking-widest mb-4 inline-block">
+          Creative Media Showcase
+        </span>
+        <h2 id="modal-pojok-title" class="text-3xl sm:text-4xl font-playfair font-bold text-brand-dark mb-3">
+          Pojok Statistik UB
+        </h2>
+        <p class="text-brand-dark/55 font-medium mb-10 text-xs sm:text-sm max-w-2xl">
+          A glimpse into the infographics and Instagram feeds I designed as CO Creative Media to promote data literacy
+          and translate complex official datasets into accessible content.
+        </p>
+
+        <a href="https://www.instagram.com/pojokstatistik_ub/" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcaf45] text-white
+                  px-6 sm:px-8 py-3 sm:py-3.5 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider
+                  hover:shadow-lg transition duration-300 mb-10"
+           aria-label="Visit Pojok Statistik UB on Instagram">
+          <i class="fab fa-instagram" aria-hidden="true"></i>
+          Look Our Instagram
+        </a>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-6">
+          <div class="rounded-3xl overflow-hidden border-4 border-white shadow-lg aspect-[1080/1035] bg-gray-100 relative group">
+            <a href="https://www.instagram.com/p/DZP4tPvGVAC/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+               target="_blank" rel="noopener noreferrer" aria-label="Open Instagram post in a new tab" class="block w-full h-full">
+              <img src="assets/images/img_ps_feed1.png" alt="Instagram feed design for BPS UB — Pojok Statistik"
+                class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                loading="lazy" width="1080" height="1035">
+            </a>
+            <div class="absolute inset-0 bg-black/52 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+              <span class="text-white font-bold text-[10px] uppercase tracking-widest">IG Feed</span>
+            </div>
+          </div>
+          <div class="rounded-3xl overflow-hidden border-4 border-white shadow-lg h-48 sm:h-56 bg-gray-100 relative group">
+            <img src="assets/images/img_ps_info1.png" alt="Infographic visualising official statistical data"
+              class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+              loading="lazy" width="310" height="224">
+            <div class="absolute inset-0 bg-black/52 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+              <span class="text-white font-bold text-[10px] uppercase tracking-widest">Infographic</span>
+            </div>
+          </div>
+          <div class="rounded-3xl overflow-hidden border-4 border-white shadow-lg h-48 sm:h-56 bg-gray-100 relative group sm:col-span-2 md:col-span-1">
+            <img src="assets/images/img_ps_feed2.png" alt="Second Instagram feed design for BPS Pojok Statistik"
+              class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+              loading="lazy" width="310" height="224">
+            <div class="absolute inset-0 bg-black/52 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+              <span class="text-white font-bold text-[10px] uppercase tracking-widest">IG Feed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    id="modal-curhat"
+    class="modal hidden fixed inset-0 z-[150] bg-[#2E0818]/88 backdrop-blur-xl
+           flex items-center justify-center p-4"
+    role="dialog" aria-modal="true" aria-labelledby="modal-curhat-title"
+  >
+    <div class="modal-content bg-white w-full max-w-2xl rounded-[3.5rem] shadow-2xl overflow-hidden relative max-h-[90vh] flex flex-col">
+      <button onclick="closeModal('modal-curhat')"
+        class="absolute top-5 right-5 w-11 h-11 rounded-full bg-brand-light text-brand-dark
+               hover:bg-brand-primary hover:text-white transition flex items-center justify-center z-10
+               focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-primary"
+        aria-label="Close Curhat Finder modal">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+      <div class="overflow-y-auto p-8 sm:p-12 md:p-14">
+        <span class="bg-brand-light text-brand-primary px-4 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-widest mb-4 inline-block">2026 · Product Case</span>
+        <h2 id="modal-curhat-title" class="text-3xl sm:text-4xl font-playfair font-bold text-brand-dark mb-6">Curhat Finder</h2>
+        <div class="space-y-5 text-xs sm:text-sm text-brand-dark/68 leading-relaxed font-medium">
+          <p><strong>Role:</strong> Lead Product Manager</p>
+          <p><strong>Project Origin:</strong> Initiated from a deep concern over the silent pandemic of student loneliness. Backed by WHO data and the 85 year Harvard Study of Adult Development—which proved that isolation is as deadly as smoking—I noticed a critical gap on campus. While peer-counseling systems existed, they were fragmented per faculty and heavily stigmatized. Students were overwhelmed but terrified of judgment. Curhat Finder was born to centralize this system into a single, stigma-free ecosystem.</p>
+          <blockquote class="p-5 sm:p-6 bg-brand-light rounded-3xl border border-brand-peach/35 italic border-l-4 border-l-brand-primary">
+            "Designed for anonymity to foster radical honesty, while ensuring counsellor capacity is managed through a daily 'Bubble Pop' check-in system."
+          </blockquote>
+          <p><strong>Key Learnings:</strong> Beyond designing user-facing features, I learned to architect operational workflows, such as counselor capacity limits and content curation duties, to actively prevent peer-counselor burnout, while establishing safe escalation paths for high-risk or suicidal users.</p>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 bg-brand-dark text-white px-5 sm:px-6 py-3 rounded-full text-[10px] sm:text-xs font-bold hover:bg-brand-primary transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-primary">
+            <i class="fab fa-github" aria-hidden="true"></i> View Project on GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    id="modal-sherise"
+    class="modal hidden fixed inset-0 z-[150] bg-[#2E0818]/88 backdrop-blur-xl
+           flex items-center justify-center p-4"
+    role="dialog" aria-modal="true" aria-labelledby="modal-sherise-title"
+  >
+    <div class="modal-content bg-white w-full max-w-2xl rounded-[3.5rem] shadow-2xl overflow-hidden relative max-h-[90vh] flex flex-col">
+      <button onclick="closeModal('modal-sherise')"
+        class="absolute top-5 right-5 w-11 h-11 rounded-full bg-brand-light text-brand-dark
+               hover:bg-brand-primary hover:text-white transition flex items-center justify-center z-10
+               focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-primary"
+        aria-label="Close SheRise modal">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+      <div class="overflow-y-auto p-8 sm:p-12 md:p-14">
+        <span class="bg-brand-light text-brand-primary px-4 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-widest mb-4 inline-block">2026 · Web Development</span>
+        <h2 id="modal-sherise-title" class="text-3xl sm:text-4xl font-playfair font-bold text-brand-dark mb-6">SheRise</h2>
+        <div class="space-y-5 text-xs sm:text-sm text-brand-dark/68 leading-relaxed font-medium">
+          <p><strong>Role:</strong> Product Manager, Full-stack UI/UX & Frontend Developer</p>
+          <p><strong>Project Origin:</strong> Initiated as a UI Design for Interface Principles (DDAP) class assignment, addressing a critical issue: female workforce participation in Indonesia is stagnant at 56%, heavily affected by impostor syndrome and the lack of accessible role models.</p>
+          <p><strong>Impact:</strong> Created a structured sanctuary for 18–25 year old women to document accomplishments. Successfully implemented a responsive Tailwind design that maintains visual fidelity across mobile and desktop.</p>
+          <div class="bg-brand-light/50 p-5 rounded-3xl border border-brand-peach/30">
+            <p class="font-bold mb-3">Concept Description:</p>
+            <p> I designed the platform around three core features based on user-centered design:</p>
+            <ul class="list-disc list-inside mt-3 space-y-2 text-brand-dark/75 text-[10px] sm:text-xs">
+              <li><strong>1. My Record (Core Utility):</strong> A localized CRD (Create, Read, Delete) dashboard allowing users to systematically track achievements to combat self-doubt.</li>
+              <li><strong>2. Girls Spot (Discoverability):</strong> A curated directory of Indonesian female role models, using a card-based UI and filtering system to minimize cognitive load.</li>
+              <li><strong>3. Career Plan:</strong> A structured opportunity board for scholarships and internships.</li>
+            </ul>
+          </div>
+          <p><strong>Key Learnings:</strong> Mastered the translation of complex Figma prototypes into clean, atomic CSS structures using Tailwind. This project was a massive lesson in cross-functional leadership and crisis management.</p>
+          <a href="https://github.com/dinossillove/SheRise_DDAP" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 bg-brand-dark text-white px-5 sm:px-6 py-3 rounded-full text-[10px] sm:text-xs font-bold hover:bg-brand-primary transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-primary">
+            <i class="fab fa-github" aria-hidden="true"></i> View Project on GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    id="modal-sikembang"
+    class="modal hidden fixed inset-0 z-[150] bg-[#2E0818]/88 backdrop-blur-xl
+           flex items-center justify-center p-4"
+    role="dialog" aria-modal="true" aria-labelledby="modal-sikembang-title"
+  >
+    <div class="modal-content bg-white w-full max-w-2xl rounded-[3.5rem] shadow-2xl overflow-hidden relative max-h-[90vh] flex flex-col">
+      <button onclick="closeModal('modal-sikembang')"
+        class="absolute top-5 right-5 w-11 h-11 rounded-full bg-[#E0F7FA] text-[#0093A8]
+               hover:bg-[#0093A8] hover:text-white transition flex items-center justify-center z-10
+               focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0093A8]"
+        aria-label="Close SiKembang modal">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+      <div class="overflow-y-auto p-8 sm:p-12 md:p-14">
+        <span class="bg-[#E0F7FA] text-[#0093A8] px-4 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-widest mb-4 inline-block">2026 · Competition</span>
+        <h2 id="modal-sikembang-title" class="text-3xl sm:text-4xl font-playfair font-bold text-brand-dark mb-6">SiKembang</h2>
+        <div class="space-y-5 text-xs sm:text-sm text-brand-dark/68 leading-relaxed font-medium">
+          <p><strong>Role:</strong> UX Researcher & Product Strategist</p>
+          <p><strong>Project Origin:</strong> Developed for a National Competition, this project was deeply rooted in national healthcare urgency. Based on the 2024 Survei Status Gizi Indonesia (SSGI), the national stunting rate stands at 19.8%, with 60% of cases originating during pregnancy due to low nutritional literacy. As the UX Researcher and Product Strategist, I spearheaded the user need analysis for first-time expectant mothers, mapped the platform's strategic boundaries, and aligned the product roadmap with the government’s digital health priorities and the Pentahelix collaboration model (Academia, Government, Business, Community, and Media).</p>
+          <p><strong>Impact:</strong> Addressing Indonesia's 19.8% stunting rate through an interactive maternal health app, providing customised nutritional tracking.</p>
+          <p><strong>Key Learnings:</strong> This project taught me how to synthesize rigid, macro-level national health data (from Kemenkes & WHO) into a deeply empathetic and intuitive information architecture (IA) tailored for highly anxious users. Furthermore, I mastered how to orchestrate multi-stakeholder requirements within the Pentahelix framework, ensuring the product is not only technologically viable but socially impactful and scalable.</p>
+          <a href="https://drive.google.com/file/d/1BEsijUi6MJ2yURr50s0J1e_ZVGYIIJxy/view?usp=sharing" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 bg-brand-dark text-white px-5 sm:px-6 py-3 rounded-full text-[10px] sm:text-xs font-bold hover:bg-[#0093A8] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0093A8]">
+            <i class="fab fa-google-drive" aria-hidden="true"></i> View Project
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    id="modal-growplant"
+    class="modal hidden fixed inset-0 z-[150] bg-[#2E0818]/88 backdrop-blur-xl
+           flex items-center justify-center p-4"
+    role="dialog" aria-modal="true" aria-labelledby="modal-growplant-title"
+  >
+    <div class="modal-content bg-white w-full max-w-2xl rounded-[3.5rem] shadow-2xl overflow-hidden relative max-h-[90vh] flex flex-col">
+      <button onclick="closeModal('modal-growplant')"
+        class="absolute top-5 right-5 w-11 h-11 rounded-full bg-[#E8F5E9] text-[#4CAF50]
+               hover:bg-[#4CAF50] hover:text-white transition flex items-center justify-center z-10
+               focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4CAF50]"
+        aria-label="Close GrowPlant modal">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+      <div class="overflow-y-auto p-8 sm:p-12 md:p-14">
+        <span class="bg-[#E8F5E9] text-[#4CAF50] px-4 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-widest mb-4 inline-block">2026 · Internship</span>
+        <h2 id="modal-growplant-title" class="text-3xl sm:text-4xl font-playfair font-bold text-brand-dark mb-6">GrowPlant</h2>
+        <div class="space-y-5 text-xs sm:text-sm text-brand-dark/68 leading-relaxed font-medium">
+          <p><strong>Role:</strong> Product Manager</p>
+          <p><strong>Project Origin:</strong>Initiated during my RAION Internship, addressing a clear gap in the urban farming trend. While interest was high, our survey revealed that 88.1% of beginners suffered from "information overload" when searching for planting guides online, causing 53% to fear failure and quit early. The core problem wasn't a lack of information, but a lack of structured, actionable guidance.</p>
+          <p><strong>Impact:</strong> Delivered a "Step by Step Growing Companion" tailored to prevent beginner failure by avoiding information overload during the critical first 30 days of planting.</p>
+          <p><strong>Key Learnings:</strong> Applied Design-Led Agile methodologies to craft the MVP roadmap, prioritising clear learning flows over complex AI tools to solve the real user problem. The product achieved a 100% success rate on core features (Home, Discovery, PlantInfo) during Usability Testing (Maze)</p>
+          <a href="https://drive.google.com/drive/folders/1LPb_TfoqII1N0w4Y58ndoql4ciOXCqle" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 bg-brand-dark text-white px-5 sm:px-6 py-3 rounded-full text-[10px] sm:text-xs font-bold hover:bg-[#4CAF50] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4CAF50]">
+            <i class="fab fa-google-drive" aria-hidden="true"></i> View Project
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    id="modal-onkyverse"
+    class="modal hidden fixed inset-0 z-[150] bg-[#2E0818]/88 backdrop-blur-xl
+           flex items-center justify-center p-4"
+    role="dialog" aria-modal="true" aria-labelledby="modal-onkyverse-title"
+  >
+    <div class="modal-content bg-white w-full max-w-2xl rounded-[3.5rem] shadow-2xl overflow-hidden relative max-h-[90vh] flex flex-col">
+      <button onclick="closeModal('modal-onkyverse')"
+        class="absolute top-5 right-5 w-11 h-11 rounded-full bg-[#F3E5F5] text-[#9C27B0]
+               hover:bg-[#9C27B0] hover:text-white transition flex items-center justify-center z-10
+               focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#9C27B0]"
+        aria-label="Close Onkyverse modal">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+      <div class="overflow-y-auto p-8 sm:p-12 md:p-14">
+        <span class="bg-[#F3E5F5] text-[#9C27B0] px-4 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-widest mb-4 inline-block">2026 · Competition</span>
+        <h2 id="modal-onkyverse-title" class="text-3xl sm:text-4xl font-playfair font-bold text-brand-dark mb-6">Onkyverse</h2>
+        <div class="space-y-5 text-xs sm:text-sm text-brand-dark/68 leading-relaxed font-medium">
+          <p><strong>Role:</strong> Product Manager & UX Researcher</p>
+          <p><strong>Project Origin:</strong> National health-tech competition exploring cancer prevention.</p>
+          <p><strong>Impact:</strong> Pioneered an "empty niche" in pre-teen preventive health by replacing rigid medical textbooks with Story-Driven Gamification, educating users aged 10–14 on lifestyle impact.</p>
+          <p><strong>Key Learnings:</strong> Translated strict clinical guidelines into engaging behavioural design mechanics and psychological gamification suited for younger audiences.</p>
+          <a href="https://drive.google.com/drive/folders/1FtkkWGIIAXdWfoZTw-Zy2obW9a2xmnJZ?usp=sharing" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 bg-brand-dark text-white px-5 sm:px-6 py-3 rounded-full text-[10px] sm:text-xs font-bold hover:bg-[#9C27B0] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#9C27B0]">
+            <i class="fab fa-google-drive" aria-hidden="true"></i> View Project
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    /* ──── Init AOS ──── */
+    AOS.init({ once: true, offset: 60, duration: 700, easing: 'ease-out-cubic' });
+
+    /* ──── Global Magic Cursor Sparkles (PRESERVED) ──── */
+    const sparkleContainer = document.getElementById('global-sparkle-container');
+    const magic = ['✨', '🌸', '🪄', '💖', '⭐', '🌷'];
+
+    document.addEventListener('mousemove', function(e) {
+      if (Math.random() < 0.82) return; // ~18% chance per move event
+
+      const el = document.createElement('span');
+      el.textContent = magic[Math.floor(Math.random() * magic.length)];
+      el.className = 'sparkle-anim pointer-events-none text-base sm:text-lg';
+      el.style.left = e.clientX + 'px';
+      el.style.top  = e.clientY + 'px';
+      sparkleContainer.appendChild(el);
+
+      setTimeout(() => el.remove(), 1250);
+    });
+
+    /* ──── Modal: open ──── */
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+
+      modal.classList.remove('hidden');
+      // slight delay so transition fires after display
+      requestAnimationFrame(() => {
+        modal.classList.add('modal-open');
+        modal.classList.remove('modal-entering');
+      });
+
+      document.body.style.overflow = 'hidden';
+
+      // Trap focus inside modal
+      const focusable = modal.querySelectorAll(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusable.length) focusable[0].focus();
+
+      // Close on Escape
+      modal._escHandler = (ev) => { if (ev.key === 'Escape') closeModal(id); };
+      document.addEventListener('keydown', modal._escHandler);
+    }
+
+    /* ──── Modal: close ──── */
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+
+      modal.classList.remove('modal-open');
+      modal.classList.add('modal-entering');
+
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('modal-entering');
+      }, 260);
+
+      document.body.style.overflow = '';
+
+      if (modal._escHandler) {
+        document.removeEventListener('keydown', modal._escHandler);
+      }
+    }
+
+    /* ──── Close modal on backdrop click ──── */
+    document.querySelectorAll('.modal').forEach(modal => {
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) closeModal(modal.id);
+      });
+    });
+  </script>
+  <style>
+    .interactive-heading h3{transition:transform .16s ease,filter .16s ease;display:inline-block}
+    .interactive-heading.is-clicked h3{transform:scale(.96) translateY(2px) rotate(-0.6deg);filter:brightness(.96)}
+    .interactive-heading:focus{outline:2px solid rgba(224,87,119,0.25);outline-offset:4px}
+  </style>
+  <script>
+    if(!window.handleInstaClick){
+      window.handleInstaClick = function(e, el){
+        e.preventDefault();
+        e.stopPropagation();
+        try{ el.classList.add('is-clicked'); el.blur(); }catch(err){}
+        setTimeout(function(){
+          window.open(el.href, '_blank', 'noopener');
+          try{ el.classList.remove('is-clicked'); }catch(err){}
+        }, 160);
+      };
+    }
+  </script>
+</body>
+</html>

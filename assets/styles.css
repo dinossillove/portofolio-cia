@@ -1,0 +1,231 @@
+/* 🏰 1. BASE STYLES */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #FFF5F6;
+  color: #4A0E27;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3, h4, h5, h6, .font-poppins {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ✨ 2. GLOBAL SPARKLE ANIMATION */
+.sparkle-anim {
+  animation: fallAndFade 1.2s ease-out forwards;
+  pointer-events: none;
+  position: absolute;
+  z-index: 100;
+}
+
+@keyframes fallAndFade {
+  0% {
+    transform: translateY(0) scale(0.5) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(50px) scale(1.2) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+/* 🎀 3. FLOATING ELEMENTS */
+.float-slow {
+  animation: floatAnim 4s ease-in-out infinite;
+}
+
+.float-slower {
+  animation: floatAnim 6s ease-in-out infinite reverse;
+}
+
+.float-fast {
+  animation: floatAnim 3s ease-in-out infinite;
+}
+
+@keyframes floatAnim {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+/* ☁️ 4. CLOUD EFFECT */
+.pan-cloud {
+  animation: panRight 40s linear infinite;
+}
+
+@keyframes panRight {
+  0% {
+    transform: translateX(-100px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.4;
+  }
+  90% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateX(100vw);
+    opacity: 0;
+  }
+}
+
+/* 🖱️ 5. INTERACTIVE CARDS & BUTTONS */
+.hide-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.btn-primary {
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 15px 25px rgba(224, 87, 119, 0.3);
+}
+
+.project-card {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  background: white;
+}
+
+.project-card:hover {
+  transform: translateY(-15px) rotate(1deg);
+  box-shadow: 0 25px 40px rgba(224, 87, 119, 0.15);
+}
+
+.bg-blob {
+  background-image: radial-gradient(circle at 50% 50%, rgba(255, 209, 217, 0.6) 0%, transparent 60%);
+}
+
+/* 👑 6. ROYAL RESUME DESIGN */
+.it-girl-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  border: 3px solid rgba(255, 209, 217, 0.5);
+  box-shadow: 0 40px 80px rgba(224, 87, 119, 0.1);
+  position: relative;
+}
+
+.castle-corner {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 4px solid #FFD1D9;
+  z-index: 5;
+}
+
+.corner-tl {
+  top: 20px;
+  left: 20px;
+  border-right: 0;
+  border-bottom: 0;
+  border-top-left-radius: 20px;
+}
+
+.corner-br {
+  bottom: 20px;
+  right: 20px;
+  border-left: 0;
+  border-top: 0;
+  border-bottom-right-radius: 20px;
+}
+
+.princess-badge {
+  background: white;
+  border: 1px solid #FFD1D9;
+  box-shadow: 0 4px 10px rgba(224, 87, 119, 0.05);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.princess-badge:hover {
+  transform: scale(1.1) rotate(-2deg);
+  background: #E05777;
+  color: white !important;
+  border-color: #E05777;
+}
+
+/* 🌙 7. MODALS */
+.modal {
+  transition: opacity 0.3s ease;
+}
+
+.modal-content {
+  transition: transform 0.3s ease;
+}
+
+.modal.hidden .modal-content {
+  transform: scale(0.95);
+}
+
+/* 📸 8. GALLERY */
+.gallery-item {
+  overflow: hidden;
+  position: relative;
+  transition: all 0.5s ease;
+  border: 4px solid white;
+}
+
+.gallery-overlay {
+  background: linear-gradient(to top, rgba(74, 14, 39, 0.9) 0%, transparent 100%);
+  opacity: 0;
+  transition: 0.5s;
+}
+
+.gallery-item:hover {
+  transform: scale(1.02);
+  box-shadow: 0 20px 40px rgba(224, 87, 119, 0.3);
+  border-color: #FFD1D9;
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+
+/* 🛑 9. FOOTER FIX */
+#contact {
+  margin-bottom: 0;
+}
+
+/* 🎓 10. PRINCIPLE CARDS */
+.principle-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(224, 87, 119, 0.2);
+  transition: all 0.4s ease;
+  transform: translateZ(0);
+}
+
+.principle-card:hover {
+  transform: translateY(-8px);
+  border-color: #E05777;
+  box-shadow: 0 15px 35px rgba(224, 87, 119, 0.15);
+}
+
+.principle-icon {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(.34, 1.56, .64, 1);
+  will-change: transform;
+}
+
+.principle-card:hover .principle-icon {
+  transform: scale(1.2) rotate(5deg);
+}
